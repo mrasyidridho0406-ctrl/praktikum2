@@ -1,0 +1,41 @@
+/* ===== Gaya bersama untuk Praktikum 2 ===== */
+body { font-family: Verdana, Arial, sans-serif; font-size: 13px; margin: 20px; color: #222; }
+h1 { font-size: 16px; margin: 0 0 8px; }
+fieldset { border: 0; padding: 0; margin: 12px 0; }
+legend { font-weight: bold; padding: 0; margin-bottom: 4px; }
+label { display: inline-block; }
+.baris { margin: 4px 0; }
+.baris label.judul { width: 150px; }
+.opsi { margin: 2px 0 2px 16px; }
+button { cursor: pointer; }
+
+/* ===== Form pizza ===== */
+.pizza-form { max-width: 460px; border: 1px solid #ccc; padding: 14px; background: #fff; }
+.pizza-form textarea { width: 300px; height: 70px; }
+
+/* ===== Halaman hasil pizza ===== */
+.thanks { max-width: 560px; background: #fdf3de; padding: 12px 16px; font-size: 12px; }
+.thanks h1 { text-align: center; font-size: 22px; font-family: Georgia, serif; border-bottom: 1px solid #9cc; padding-bottom: 6px; }
+.thanks h2 { color: #c0562a; font-size: 12px; margin: 14px 0 4px; }
+.thanks .isi { margin-left: 24px; }
+.thanks .isi div { margin: 1px 0; }
+.thanks footer { border-top: 1px solid #c0562a; margin-top: 18px; padding-top: 6px; font-size: 10px; }
+
+/* ===== Praktikum mandiri ===== */
+.menu { border: 1px solid #333; padding: 4px 10px; margin-bottom: 18px; text-align: center; background: #fff; }
+.menu a { color: #000; text-decoration: none; margin: 0 14px; }
+.menu a:hover { text-decoration: underline; }
+.layout { display: flex; gap: 24px; align-items: flex-start; max-width: 760px; }
+.foto { width: 170px; }
+.foto .kotak { width: 170px; height: 170px; border: 1px solid #333; background: #fff;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.foto .kotak img { max-width: 100%; max-height: 100%; }
+.foto button, .foto input[type=file] { margin-top: 6px; width: 100%; }
+.data { flex: 1; }
+.data .baris label.judul { width: 140px; text-align: right; margin-right: 8px; vertical-align: top; }
+.data input[type=text], .data input[type=email], .data input[type=tel], .data textarea, .data select { width: 270px; }
+.data textarea { height: 70px; }
+.catatan { font-size: 10px; margin-left: 152px; }
+.cek { margin-left: 152px; color: #2a7a2a; }
+.btn-hijau { margin-left: 152px; margin-top: 14px; background: #1a9b1a; color: #fff; border: 1px solid #0b6; padding: 4px 12px; font-weight: bold; }
+.nilai { display: inline-block; }

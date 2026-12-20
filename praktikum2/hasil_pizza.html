@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | Black Goose Bistro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="thanks">
+    <h1>THANK YOU</h1>
+    <p>Thank you for ordering from Black Goose Bistro. We have received the following information about your order:</p>
+
+    <h2>Your Information</h2>
+    <div class="isi">
+      <div><b>Name:</b> <span id="nama"></span></div>
+      <div><b>Address:</b> <span id="alamat"></span></div>
+      <div><b>Telephone number:</b> <span id="telp"></span></div>
+      <div><b>Email Address:</b> <span id="email"></span></div>
+    </div>
+
+    <p><b>Delivery instructions:</b> <span id="instruksi"></span></p>
+
+    <h2>Your pizza</h2>
+    <div class="isi">
+      <div><b>Crust:</b> <span id="crust"></span></div>
+      <div><b>Toppings:</b> <span id="toppings"></span></div>
+      <div><b>Number:</b> <span id="jumlah"></span></div>
+    </div>
+
+    <footer>This site is for educational purposes only. No pizzas will be delivered.</footer>
+  </div>
+
+  <script>
+    var d = JSON.parse(sessionStorage.getItem('pizza') || 'null');
+    if (!d) {
+      document.querySelector('.thanks').innerHTML =
+        '<h1>THANK YOU</h1><p>Belum ada pesanan. <a href="pizza.html">Isi form pemesanan dulu</a>.</p>';
+    } else {
+      // textContent dipakai (bukan innerHTML) agar input user tidak dieksekusi sebagai HTML
+      document.getElementById('nama').textContent = d.customername;
+      document.getElementById('alamat').textContent = d.address;
+      document.getElementById('telp').textContent = d.telephone;
+      document.getElementById('email').textContent = d.email;
+      document.getElementById('instruksi').textContent = d.instructions;
+      document.getElementById('crust').textContent = d.crust;
+      document.getElementById('toppings').textContent = d.toppings.join(', ');
+      document.getElementById('jumlah').textContent = d.number;
+    }
+  </script>
+</body>
+</html>

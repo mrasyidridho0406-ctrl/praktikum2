@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pemesanan Barang</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav class="menu">
+    <a href="#">Home</a> |
+    <a href="#">Generate Link</a> |
+    <a href="#">Transaction History</a> |
+    <a href="#">Policy</a> |
+    <a href="#">Logout</a>
+  </nav>
+
+  <form id="formBarang" class="layout">
+
+    <div class="foto">
+      <div class="kotak" id="kotakFoto"><span>(belum ada gambar)</span></div>
+      <input type="file" id="gambar" name="gambar" accept="image/*">
+    </div>
+
+    <div class="data">
+      <div class="baris">
+        <label class="judul" for="judul">Title Here :</label>
+        <input type="text" id="judul" name="judul" value="MacBook Air £800" required>
+      </div>
+      <div class="baris">
+        <label class="judul" for="deskripsi">Description :</label>
+        <textarea id="deskripsi" name="deskripsi">Year : 2009
+Model :
+Condition : Mint</textarea>
+      </div>
+      <div class="baris">
+        <label class="judul" for="norek">Account Number :</label>
+        <input type="text" id="norek" name="norek" value="123-456-789-0" required>
+      </div>
+      <div class="baris">
+        <label class="judul" for="bank">Bank :</label>
+        <select id="bank" name="bank">
+          <option>HSBC</option>
+          <option>Barclays</option>
+          <option>Lloyds</option>
+          <option>NatWest</option>
+        </select>
+      </div>
+      <div class="baris">
+        <label class="judul" for="pemilik">Account Holder :</label>
+        <input type="text" id="pemilik" name="pemilik" placeholder="Name Here" required>
+      </div>
+      <div class="baris">
+        <label class="judul" for="transaksi">Transaction :</label>
+        <select id="transaksi" name="transaksi">
+          <option>1</option><option>2</option><option>3</option>
+          <option>4</option><option>5</option>
+        </select>
+      </div>
+      <div class="catatan">* if the transaction is for 3 person, choose 3 from the drop-down list</div>
+
+      <div class="cek"><label><input type="checkbox" id="kirimHp" name="kirimHp" checked> Send to Mobile Phone</label></div>
+      <div class="cek"><label><input type="checkbox" id="kirimEmail" name="kirimEmail" checked> Send to Email</label></div>
+
+      <div class="baris" style="margin-top:22px">
+        <label class="judul" for="hp">Send to Mobile Phone :</label>
+        <input type="text" id="hp" name="hp" value="1234567890, 1234567891">
+      </div>
+      <div class="baris">
+        <label class="judul" for="email">Send to Email :</label>
+        <input type="text" id="email" name="email" value="mfmm2g13@soton.ac.uk, fyx_06@yahoo.com">
+      </div>
+
+      <button type="submit" class="btn-hijau">Generate Nabr Link</button>
+    </div>
+  </form>
+
+  <script>
+    var fotoDataUrl = '';
+
+    // Pratinjau gambar yang dipilih
+    document.getElementById('gambar').addEventListener('change', function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        fotoDataUrl = reader.result;
+        var kotak = document.getElementById('kotakFoto');
+        kotak.innerHTML = '';
+        var img = document.createElement('img');
+        img.src = fotoDataUrl;
+        kotak.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Simpan data lalu pindah ke halaman hasil
+    document.getElementById('formBarang').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var data = {
+        judul: f.judul.value,
+        deskripsi: f.deskripsi.value,
+        norek: f.norek.value,
+        bank: f.bank.value,
+        pemilik: f.pemilik.value,
+        transaksi: f.transaksi.value,
+        kirimHp: f.kirimHp.checked,
+        kirimEmail: f.kirimEmail.checked,
+        hp: f.hp.value,
+        email: f.email.value,
+        foto: fotoDataUrl
+      };
+      try {
+        sessionStorage.setItem('barang', JSON.stringify(data));
+      } catch (err) {              // gambar terlalu besar untuk sessionStorage
+        data.foto = '';
+        sessionStorage.setItem('barang', JSON.stringify(data));
+      }
+      window.location.href = 'hasil_pemesanan_barang.html';
+    });
+  </script>
+</body>
+</html>

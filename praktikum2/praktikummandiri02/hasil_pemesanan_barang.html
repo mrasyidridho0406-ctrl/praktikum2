@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Pemesanan Barang</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav class="menu">
+    <a href="#">Home</a> |
+    <a href="#">Register</a> |
+    <a href="#">Policy</a> |
+    <a href="#">About</a>
+  </nav>
+
+  <div class="layout">
+    <div class="foto">
+      <div class="kotak" id="kotakFoto"><span>(tanpa gambar)</span></div>
+    </div>
+
+    <div class="data">
+      <div class="baris"><label class="judul">Title Here :</label> <span id="judul"></span></div>
+      <div class="baris"><label class="judul">Description :</label>
+        <span id="deskripsi" style="white-space:pre-line"></span></div>
+      <div class="baris"><label class="judul">Total Amount :</label> <span id="total"></span></div>
+      <div class="baris"><label class="judul">Pay to :</label> <span id="payto"></span></div>
+
+      <div class="baris">
+        <label class="judul" for="tipe">Payment Type :</label>
+        <select id="tipe">
+          <option>Visa Debit</option>
+          <option>Mastercard</option>
+          <option>Bank Transfer</option>
+        </select>
+      </div>
+      <div class="baris">
+        <label class="judul" for="pemilik">Account Holder :</label>
+        <input type="text" id="pemilik" readonly>
+      </div>
+      <div class="baris">
+        <label class="judul" for="norek">Account No :</label>
+        <input type="text" id="norek" readonly>
+      </div>
+
+      <div class="cek"><label><input type="checkbox" id="kirimHp"> Send to Mobile Phone</label></div>
+      <div class="cek"><label><input type="checkbox" id="kirimEmail"> Email me copy of transaction</label></div>
+
+      <div class="baris" style="margin-top:18px">
+        <label class="judul" for="hp">Send to Mobile Phone :</label>
+        <input type="text" id="hp" readonly>
+      </div>
+      <div class="baris">
+        <label class="judul" for="email">Send to Email :</label>
+        <input type="text" id="email" readonly>
+      </div>
+
+      <button type="button" class="btn-hijau" onclick="alert('Demo: pembayaran tidak benar-benar diproses.')">Pay using QuidLink</button>
+    </div>
+  </div>
+
+  <script>
+    var d = JSON.parse(sessionStorage.getItem('barang') || 'null');
+    if (!d) {
+      document.querySelector('.layout').innerHTML =
+        '<p>Belum ada data. <a href="prak2_kelompok_1_desainuiux_pemweb.html">Isi form pemesanan dulu</a>.</p>';
+    } else {
+      document.getElementById('judul').textContent = d.judul;
+      document.getElementById('deskripsi').textContent = d.deskripsi;
+      document.getElementById('payto').textContent = d.norek;
+      document.getElementById('pemilik').value = d.pemilik;
+      document.getElementById('norek').value = d.norek;
+      document.getElementById('kirimHp').checked = d.kirimHp;
+      document.getElementById('kirimEmail').checked = d.kirimEmail;
+      document.getElementById('hp').value = d.hp;
+      document.getElementById('email').value = d.email;
+
+      // Total Amount diambil dari angka pada judul (mis. "MacBook Air £800" -> £800)
+      var m = d.judul.match(/[£$€]\s?[\d.,]+|Rp\s?[\d.,]+/);
+      document.getElementById('total').textContent = m ? m[0] : '-';
+
+      if (d.foto) {
+        var img = document.createElement('img');
+        img.src = d.foto;
+        var kotak = document.getElementById('kotakFoto');
+        kotak.innerHTML = '';
+        kotak.appendChild(img);
+      }
+    }
+  </script>
+</body>
+</html>

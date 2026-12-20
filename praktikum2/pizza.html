@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Goose Bistro | Pizza-on-Demand</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="pizza-form">
+    <h1>Black Goose Bistro | Pizza-on-Demand</h1>
+    <p>Our 12" wood-fired pizzas are available for delivery. Build your custom pizza and we'll deliver it within an hour.</p>
+
+    <!--
+      Sesuai soal: dikirim dengan metode POST ke pizza.php.
+      Di sini JavaScript (lihat bawah) menyimpan data lalu membuka hasil_pizza.html
+      supaya bisa dijalankan tanpa server PHP (mis. GitLab/GitHub Pages).
+    -->
+    <form id="formPizza" action="pizza.php" method="post">
+
+      <fieldset>
+        <legend>Your Information</legend>
+        <div class="baris">
+          <label class="judul" for="customername">Name:</label>
+          <input type="text" id="customername" name="customername" required>
+        </div>
+        <div class="baris">
+          <label class="judul" for="address">Address:</label>
+          <input type="text" id="address" name="address" required>
+        </div>
+        <div class="baris">
+          <label class="judul" for="telephone">Telephone Number:</label>
+          <input type="tel" id="telephone" name="telephone" required>
+        </div>
+        <div class="baris">
+          <label class="judul" for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="baris">
+          <label for="instructions">Delivery Instructions:</label><br>
+          <textarea id="instructions" name="instructions" maxlength="400"
+                    placeholder="No more than 400 characters long"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Design Your Dream Pizza:</legend>
+        <p>Pizza specs</p>
+
+        <p>Crust (Choose one):</p>
+        <div class="opsi"><label><input type="radio" name="crust" value="classic white" checked> Classic white</label></div>
+        <div class="opsi"><label><input type="radio" name="crust" value="multigrain"> Multigrain</label></div>
+        <div class="opsi"><label><input type="radio" name="crust" value="cheese-stuffed crust"> Cheese-stuffed crust</label></div>
+        <div class="opsi"><label><input type="radio" name="crust" value="gluten-free"> Gluten-free</label></div>
+
+        <p>Toppings (Choose as many as you want):</p>
+        <!-- "red sauce" otomatis tercentang saat halaman dimuat -->
+        <div class="opsi"><label><input type="checkbox" name="toppings[]" value="red sauce" checked> Red sauce</label></div>
+        <div class="opsi"><label><input type="checkbox" name="toppings[]" value="white sauce"> White sauce</label></div>
+        <div class="opsi"><label><input type="checkbox" name="toppings[]" value="mozzarella cheese"> Mozzarella Cheese</label></div>
+        <div class="opsi"><label><input type="checkbox" name="toppings[]" value="pepperoni"> Pepperoni</label></div>
+        <div class="opsi"><label><input type="checkbox" name="toppings[]" value="mushrooms"> Mushrooms</label></div>
+        <div class="opsi"><label><input type="checkbox" name="toppings[]" value="peppers"> Peppers</label></div>
+        <div class="opsi"><label><input type="checkbox" name="toppings[]" value="anchovies"> Anchovies</label></div>
+
+        <p>Number</p>
+        <div class="baris">
+          <label for="number">How many pizzas:</label>
+          <select id="number" name="number">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <button type="submit">Bring me a pizza!</button>
+      <button type="reset">Reset</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('formPizza').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var toppings = Array.from(f.querySelectorAll('input[name="toppings[]"]:checked'))
+                          .map(function (c) { return c.value; });
+      var data = {
+        customername: f.customername.value,
+        address: f.address.value,
+        telephone: f.telephone.value,
+        email: f.email.value,
+        instructions: f.instructions.value,
+        crust: f.crust.value,
+        toppings: toppings,
+        number: f.number.value
+      };
+      sessionStorage.setItem('pizza', JSON.stringify(data));
+      window.location.href = 'hasil_pizza.html';
+    });
+  </script>
+</body>
+</html>
